@@ -6,7 +6,7 @@ const ARL='ar-QA-u-ca-gregory-nu-arab';
 
 /* ================= I18N ================= */
 const TX={
-en:{brandSub:'Your AI-powered return-to-work assistant',demoTag:'Concept demonstration · fictional data',playDemo:'Play 20-second demo',skipIntro:'Skip intro',welcome:'Welcome back, Sara!',enjoyed:'We hope you enjoyed your 14 days away.',
+en:{brandSub:'Your AI-powered return-to-work assistant',demoTag:'Concept demonstration · fictional data',playDemo:'Play 30-second demo',skipIntro:'Skip intro',welcome:'Welcome back, Sara!',enjoyed:'We hope you enjoyed your 14 days away.',
  unread:'Unread emails',pendingTasks:'Pending tasks',meetInv:'Meeting invitations',urgentReq:'Urgent requests',funny:'I think I need another vacation.',helpMe:'HELP ME CATCH UP',letAI:'Let AI organize everything for you.',inbox:'Inbox',
  footNote:'Concept demonstration for an employee AI innovation challenge. All people, companies, emails and results are fictional and simulated in your browser. Nothing is sent anywhere.',
  ccTitle:'ChatConnect',ccSub:'AI Assistant',concept:'Concept demonstration',skip:'Skip',msgPh:'Message the assistant…',
@@ -64,7 +64,7 @@ en:{brandSub:'Your AI-powered return-to-work assistant',demoTag:'Concept demonst
  today:'Today',tomorrow:'Tomorrow',yesterday:'Yesterday',campLink:'Your campaign link',close2:'Close demo',fs:'Fullscreen',hideC:'Hide controls',showHint:'Press H or double-click to show controls',play:'Play',pause:'Pause',replay:'Replay',restartC:'Restart',
  fsNo:'Fullscreen isn\'t available here. Use Hide controls instead.',convT:'Full conversation',bellT:['Approval due today at 10:30','Management meeting at 10:00','Customer response due at 2:00 PM','6 draft replies ready to review'],
  storm:'notifications'},
-ar:{brandSub:'مساعدك الذكي للعودة إلى العمل',demoTag:'عرض توضيحي لفكرة · بيانات افتراضية',playDemo:'تشغيل العرض في ٢٠ ثانية',skipIntro:'تخطي المقدمة',welcome:'أهلًا بعودتك يا سارة!',enjoyed:'نتمنى أنك استمتعتِ بإجازتك التي استمرت ١٤ يومًا.',
+ar:{brandSub:'مساعدك الذكي للعودة إلى العمل',demoTag:'عرض توضيحي لفكرة · بيانات افتراضية',playDemo:'تشغيل العرض في ٣٠ ثانية',skipIntro:'تخطي المقدمة',welcome:'أهلًا بعودتك يا سارة!',enjoyed:'نتمنى أنك استمتعتِ بإجازتك التي استمرت ١٤ يومًا.',
  unread:'رسالة غير مقروءة',pendingTasks:'مهمة معلّقة',meetInv:'دعوة اجتماع',urgentReq:'طلبات عاجلة',funny:'شكلي أحتاج إجازة ثانية!',helpMe:'ساعدني ألحق على شغلي',letAI:'خلّها على الذكاء الاصطناعي ينظّم كل شيء.',inbox:'البريد الوارد',
  footNote:'عرض توضيحي لفكرة ضمن تحدي ابتكار للموظفين. جميع الأشخاص والشركات والرسائل والنتائج افتراضية، وتُحاكى داخل متصفحك فقط، ولا يُرسل أي شيء.',
  ccTitle:'ChatConnect',ccSub:'المساعد الذكي',concept:'عرض توضيحي',skip:'تخطي',msgPh:'اكتب رسالتك للمساعد…',

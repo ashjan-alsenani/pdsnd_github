@@ -14,6 +14,7 @@ ar:{c1:'أول يوم دوام بعد الإجازة…',unread:'إيميل؟!',
  pl:[['٨:١٥','اعتماد التقرير الشهري','r'],['٨:٢٥','تحديث المشروع للمدير','r'],['٨:٤٥','تصعيد العميل','r'],['٩:٢٥','استراحة قهوة','g'],['١٠:٠٠','اجتماع الإدارة','b']],
  back:'وقتك رجع لك: ٤ ساعات و١٥ دقيقة',lab:'تقدير توضيحي للعرض',tag:'قهوة أكثر، توتر أقل، وشغل أذكى',mis:'Make It Smarter',demo:'عرض توضيحي · بيانات افتراضية'}
 };
+const DUR=30,K=DUR/20;// scene timings are authored on a 20-unit story clock and stretched to DUR seconds
 const C={t:0,play:false,last:0,raf:0,v:false,hide:false,lang:null};
 const ic=A.ico;
 const NP=[[8,14,-4],[56,10,3],[14,62,2],[60,58,-3],[30,36,1],[4,38,-2],[66,34,4],[34,74,-1]];
@@ -43,13 +44,13 @@ function build(){if(!C.lang)C.lang=A.S().lang;const T=A.TX[C.lang]||A.TX.en;cons
   <div class="seg"><button data-c="h" class="${!C.v?'on':''}">${ic('monitor','s')} 16:9</button><button data-c="v" class="${C.v?'on':''}">${ic('phone','s')} 9:16</button></div>
   <label class="sr" for="clink">${A.t('campLink')}</label><input id="clink" class="linkin" placeholder="${A.t('campLink')}" value="${String(A.S().link||'').replace(/"/g,'&quot;')}"></div>
   ${stageHTML()}
-  <div class="cbar"><button class="btn p" data-c="pp" id="cpp" style="min-width:120px"></button><button class="btn" data-c="rs">${ic('restart','s')} ${A.t('restartC')}</button><div class="ctime" id="ctime" role="slider" aria-label="Timeline" aria-valuemin="0" aria-valuemax="20" tabindex="0"><div><i id="cprog"></i></div></div><span class="cnum" id="cnum">0.0 / 20s</span><button class="btn" data-c="fs">${ic('expand','s')} ${A.t('fs')}</button><button class="btn" data-c="hide">${ic('eyeoff','s')} ${A.t('hideC')}</button></div>`;
+  <div class="cbar"><button class="btn p" data-c="pp" id="cpp" style="min-width:120px"></button><button class="btn" data-c="rs">${ic('restart','s')} ${A.t('restartC')}</button><div class="ctime" id="ctime" role="slider" aria-label="Timeline" aria-valuemin="0" aria-valuemax="30" tabindex="0"><div><i id="cprog"></i></div></div><span class="cnum" id="cnum">0.0 / 30s</span><button class="btn" data-c="fs">${ic('expand','s')} ${A.t('fs')}</button><button class="btn" data-c="hide">${ic('eyeoff','s')} ${A.t('hideC')}</button></div>`;
  camp.classList.toggle('v',C.v);camp.classList.toggle('hide',C.hide);
  $('#wm').classList.toggle('light',false);
  $('#stage').addEventListener('dblclick',()=>{if(C.hide)toggleHide()});
  upd();ppLabel()}
-function ppLabel(){const b=$('#cpp');if(!b)return;b.innerHTML=C.play?`${ic('pause','s')} ${A.t('pause')}`:C.t>=20?`${ic('restart','s')} ${A.t('replay')}`:`${ic('play','s')} ${A.t('play')}`}
-function upd(){const t=C.t,st=$('#stage');if(!st)return;
+function ppLabel(){const b=$('#cpp');if(!b)return;b.innerHTML=C.play?`${ic('pause','s')} ${A.t('pause')}`:C.t>=DUR?`${ic('restart','s')} ${A.t('replay')}`:`${ic('play','s')} ${A.t('play')}`}
+function upd(){const t=C.t/K,st=$('#stage');if(!st)return;
  st.querySelectorAll('.sc').forEach(s=>{const a=+s.dataset.a,b=+s.dataset.b;s.classList.toggle('on',t>=a&&(t<b||b===20))});
  st.querySelectorAll('[data-in]').forEach(el=>el.classList.toggle('in',t>=+el.dataset.in));
  st.querySelectorAll('[data-cnt]').forEach(el=>{const [a,b,to]=el.dataset.cnt.split(',').map(Number);const p=Math.min(1,Math.max(0,(t-a)/(b-a)));el.textContent=Math.round(to*(1-(1-p)**3)).toLocaleString(C.lang==='ar'?A.ARL:'en-US')});
@@ -57,12 +58,12 @@ function upd(){const t=C.t,st=$('#stage');if(!st)return;
  st.querySelector('.cbtn')?.classList.toggle('press',t>=6.9&&t<7.2);const cur=st.querySelector('.cursor');if(cur)cur.style.transform=t>=6.15?'translate(0,0)':'translate(26cqmin,18cqmin)';
  const rg=$('#rg');if(rg){const p=Math.min(1,Math.max(0,(t-9.1)/3.4));rg.setAttribute('stroke-dashoffset',(276.5*(1-p)).toFixed(1))}
  const s6=t>=17&&t<=20,s2=t>=3&&t<6,s4=t>=9&&t<13;$('#wm').classList.toggle('light',s6||s2||s4);
- const pr=$('#cprog');if(pr)pr.style.width=(t/20*100)+'%';const n=$('#cnum');if(n)n.textContent=`${t.toFixed(1)} / 20s`;
- $('#ctime')?.setAttribute('aria-valuenow',t.toFixed(1))}
-function loop(now){if(!C.play)return;C.t+=(now-C.last)/1000;C.last=now;if(C.t>=20){C.t=20;C.play=false;upd();ppLabel();return}upd();C.raf=requestAnimationFrame(loop)}
-function play(){if(C.t>=20)C.t=0;C.play=true;C.last=performance.now();cancelAnimationFrame(C.raf);C.raf=requestAnimationFrame(loop);ppLabel()}
+ const pr=$('#cprog');if(pr)pr.style.width=(C.t/DUR*100)+'%';const n=$('#cnum');if(n)n.textContent=`${C.t.toFixed(1)} / ${DUR}s`;
+ $('#ctime')?.setAttribute('aria-valuenow',C.t.toFixed(1))}
+function loop(now){if(!C.play)return;C.t+=(now-C.last)/1000;C.last=now;if(C.t>=DUR){C.t=DUR;C.play=false;upd();ppLabel();return}upd();C.raf=requestAnimationFrame(loop)}
+function play(){if(C.t>=DUR)C.t=0;C.play=true;C.last=performance.now();cancelAnimationFrame(C.raf);C.raf=requestAnimationFrame(loop);ppLabel()}
 function pause(){C.play=false;cancelAnimationFrame(C.raf);ppLabel()}
-function seek(t){C.t=Math.min(20,Math.max(0,t));C.last=performance.now();upd();ppLabel()}
+function seek(t){C.t=Math.min(DUR,Math.max(0,t));C.last=performance.now();upd();ppLabel()}
 function toggleHide(){C.hide=!C.hide;$('#camp').classList.toggle('hide',C.hide);if(C.hide)A.toast(A.t('showHint'),'eye')}
 function open(){C.lang=A.S().lang;C.t=0;C.hide=false;$('#camp').hidden=false;document.body.style.overflow='hidden';build();setTimeout(play,350)}
 function close(){pause();$('#camp').hidden=true;document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});if(location.hash==='#campaign')history.replaceState(null,'',location.pathname+location.search)}
@@ -72,7 +73,7 @@ $('#camp').addEventListener('click',ev=>{const b=ev.target.closest('[data-c]');i
  case 'h':case 'v':C.v=b.dataset.c==='v';$('#camp').classList.toggle('v',C.v);b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return;
  case 'fs':{const el=$('#camp');const p=el.requestFullscreen?el.requestFullscreen():null;if(!p){A.toast(A.t('fsNo'),'alert');return}p.catch(()=>A.toast(A.t('fsNo'),'alert'));return}
  case 'hide':return toggleHide()}});
-$('#camp').addEventListener('pointerdown',ev=>{const tl=ev.target.closest('#ctime');if(!tl)return;const r=tl.getBoundingClientRect();const rtl=getComputedStyle(tl).direction==='rtl';const f=x=>{let p=(x-r.left)/r.width;if(rtl)p=1-p;seek(p*20)};pause();f(ev.clientX);const mv=e=>f(e.clientX);const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)});
+$('#camp').addEventListener('pointerdown',ev=>{const tl=ev.target.closest('#ctime');if(!tl)return;const r=tl.getBoundingClientRect();const rtl=getComputedStyle(tl).direction==='rtl';const f=x=>{let p=(x-r.left)/r.width;if(rtl)p=1-p;seek(p*DUR)};pause();f(ev.clientX);const mv=e=>f(e.clientX);const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)});
 $('#camp').addEventListener('input',ev=>{if(ev.target.id==='clink'){const s=A.S();s.link=ev.target.value.slice(0,120);try{localStorage.setItem('bfl-link',JSON.stringify(s.link))}catch(e){}const end=$('.s6 .end');if(end){let sm=end.querySelector('small');if(!s.link){sm?.remove();return}if(!sm){sm=document.createElement('small');sm.dir='ltr';end.append(sm)}sm.textContent=s.link}}});
 document.addEventListener('keydown',ev=>{if($('#camp').hidden||ev.target.matches('input,textarea'))return;const k=ev.key.toLowerCase();
  if(k===' '){ev.preventDefault();C.play?pause():play()}else if(k==='h')toggleHide();else if(k==='r'){seek(0);play()}else if(k==='f')$('#camp [data-c=fs]')?.click();
