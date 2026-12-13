@@ -1,1 +1,6 @@
 .github/**
+out/*
+!out/explainer/
+out/explainer/*
+!out/explainer/final.mp4
+!out/explainer/poster.png
